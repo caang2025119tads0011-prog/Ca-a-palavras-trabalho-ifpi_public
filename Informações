@@ -1,0 +1,5 @@
+Foi usada bibliotecas de interface (tkinter) e random para preenchimento de matrizes
+
+as matrizes foram criadas com lista de listas
+
+tudo que envolve a interface está na classe interfaceJogo
