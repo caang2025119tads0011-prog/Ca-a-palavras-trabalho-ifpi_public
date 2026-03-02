@@ -31,7 +31,15 @@ def colocarPalavras(matriz, palavra_atual):
         fimColuna = coluna + direcao_coluna * (len(palavra_atual) - 1) #calcula a posiçao onde a palavra acaba na coluna
 
         if not (0 <= fimLinha < tamanho and 0 <= fimColuna < tamanho): #verifica se sai da tabela
-            continue
+            while True:
+                linha = random.randint(0, tamanho - 1) #escolhe posição aleatória da linha
+                coluna = random.randint(0, tamanho - 1) #escolhe posição aleatória da coluna
+
+                fimLinha = linha + direcao_linha * (len(palavra_atual) - 1) #calcula a posiçao onde a palavra acaba na linha 
+                fimColuna = coluna + direcao_coluna * (len(palavra_atual) - 1) #calcula a posiçao onde a palavra acaba na coluna
+                if (0 <= fimLinha < tamanho and 0 <= fimColuna < tamanho): #verifica se sai da tabela
+                    
+                    break
 
         valido = True 
         for k in range(len(palavra_atual)): #percorre a quantidade de letras da palavra
@@ -225,4 +233,5 @@ class interfaceJogo:
 
 root = tk.Tk() #Cria a janela principal do programa.
 app = interfaceJogo(root) #Cria o jogo dentro da janela.
+
 root.mainloop()  #Ela inicia o loop da interface gráfica.
